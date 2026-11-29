@@ -1,0 +1,17 @@
+lefthook: pnpm exec lefthook
+
+pre-commit:
+  commands:
+    biome:
+      run: pnpm lint:fix:staged {staged_files}
+      stage_fixed: true
+
+commit-msg:
+  commands:
+    commitlint:
+      run: pnpm commitlint:edit "{1}"
+
+pre-push:
+  commands:
+    checks:
+      run: pnpm checks

@@ -1,0 +1,37 @@
+{
+  "name": "@agtmx/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=../../.env --watch src/server.ts",
+    "db:migrate": "node --env-file-if-exists=../../.env src/db/migrate.ts",
+    "db:generate": "drizzle-kit generate",
+    "test": "node --test --test-global-setup=test/postgres.ts \"src/**/*.test.ts\"",
+    "checks": "tsc && pnpm test",
+    "mailbox:new": "node --env-file-if-exists=../../.env src/mailbox-cli.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1177.0",
+    "@aws-sdk/client-ses": "^3.1178.0",
+    "@aws-sdk/client-sesv2": "^3.1178.0",
+    "@aws-sdk/s3-request-presigner": "^3.1177.0",
+    "@better-auth/drizzle-adapter": "1.7.14",
+    "better-auth": "1.7.14",
+    "drizzle-orm": "1.0.0-rc.5-ab785fc",
+    "email-addresses": "5.0.0",
+    "entities": "^9.0.0",
+    "hono": "^4.13.21",
+    "parse5": "^8.1.1",
+    "parse5-sax-parser": "^8.0.1",
+    "pg": "^8.23.1",
+    "postal-mime": "^4.2.1",
+    "sst": "4.17.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "1.0.0-rc.5-ab785fc"
+  }
+}
