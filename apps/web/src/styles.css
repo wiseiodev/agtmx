@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource/ibm-plex-mono";
+
+@theme {
+  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-canvas: #eef1f4;
+  --color-navy: #062a50;
+  --color-navy-hover: #04203e;
+  --color-green: #1f8a63;
+  --color-green-dark: #187151;
+  --color-soft: #445469;
+  --color-muted: #5f6d80;
+  --color-line: #d9dee4;
+  --color-control: #8395a8;
+  --color-attention: #a85b06;
+  --color-danger: #b9232c;
+}
+
+@layer base {
+  p,
+  dd {
+    text-wrap: pretty;
+  }
+  ::placeholder {
+    color: var(--color-muted);
+  }
+  ::selection {
+    background: #d6e6f5;
+    color: var(--color-navy);
+  }
+}
+
+@utility control {
+  height: --spacing(11);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-control);
+  background: white;
+  padding-inline: --spacing(3);
+  color: var(--color-navy);
+  font-size: var(--text-base);
+  &:hover {
+    border-color: var(--color-navy);
+  }
+  &:focus-visible {
+    border-color: var(--color-green);
+    outline: 2px solid var(--color-green);
+    outline-offset: -1px;
+  }
+  @variant lg {
+    height: --spacing(10);
+    font-size: var(--text-sm);
+  }
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-green);
+    outline-offset: 2px;
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.sst/
+sst-env.d.ts
+dist/
+coverage/
+.context/
+*.tsbuildinfo
+.DS_Store
